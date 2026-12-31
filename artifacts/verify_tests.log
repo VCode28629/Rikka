@@ -1,0 +1,138 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+
+== tile ==
+  [PASS] star tile is one whose top equals bottom
+  [PASS] flipped returns a new tile with sides swapped and same id
+
+== deck ==
+  [PASS] create_deck returns 42 tiles: 21 unordered pairs twice, 12 stars
+
+== hand evaluation ==
+  [PASS] isshiki: all bottoms same, scores 1, no star bonus when no double
+  [PASS] isshiki: each double tile in hand adds 1 star point
+  [PASS] isshiki: evaluation does not depend on stored orientation
+  [PASS] sanren: two runs of 3 with different bottoms, base 3 plus stars
+  [PASS] sanren: rejects 6-1-2 wrapping sequence
+  [PASS] sanren: rejects 5-6-1 wrapping sequence
+  [PASS] sanren: both runs may share the same bottom and outranks isshiki
+  [PASS] rikka: bottoms all same and tops are 1..6, base 6 plus one star = 7
+  [PASS] rikka: outranks isshiki and sanren when all are satisfied
+  [PASS] no yaku returns zero even when star tiles are present
+  [PASS] evaluate_hand requires exactly 6 tiles
+
+== incidental completion (tsuide ni kansei) ==
+  [PASS] returns none and used_tile_id -1 when no face-up tile completes a yaku
+  [PASS] completes isshiki with a borrowed tile and counts the borrowed tile's star
+  [PASS] picks the highest scoring among several completing face-up tiles
+  [PASS] does not mutate the hand or the face-up list
+  [PASS] requires a 5-tile hand, otherwise returns none
+
+== game end rules ==
+  [PASS] game is over when a score reaches 10
+  [PASS] game is over when every player was start player twice
+  [PASS] champions returns all tied top scorers
+
+== game setup ==
+  [PASS] constructor rejects player counts outside 2-5 and accepts 2-5
+  [PASS] seat configs normalize human and AI seats
+  [PASS] setup deals 5 tiles to each player and leaves 42-5P in stock
+  [PASS] same seed reproduces the same start player and deal
+
+== turn flow ==
+  [PASS] drawing from stock moves a tile into hand, then a discard ends the turn
+  [PASS] drawing a face-up discard takes it from the field
+  [PASS] invalid draws and discards are rejected
+  [PASS] draw from empty stock fails
+  [PASS] flip_tile flips only a tile in the current player's hand
+
+== win declaration and scoring ==
+  [PASS] can_declare_win is true only for a 6-tile hand with a complete yaku
+  [PASS] declare_win awards yaku plus star points and records the result
+  [PASS] a player may decline a win and discard instead
+  [PASS] declare_win fails without six tiles or without a yaku
+  [PASS] incidental completion scores each other player from face-up tiles
+  [PASS] the same face-up tile can complete multiple players' hands
+  [PASS] incidental completion takes the best tile once, not the sum
+
+== rounds and end conditions ==
+  [PASS] rounds rotate the start player, reset the field and keep scores
+  [PASS] game ends when a player reaches 10 points
+
+== hand arrangement ==
+  [PASS] move_hand_tile reorders the current player's hand and rejects illegal moves
+  [PASS] sort_hand sorts by displayed bottom then top then id
+
+== controller visibility and hot-seat ==
+  [PASS] single human against AI: own hand visible on turn, AI hand never visible
+  [PASS] two humans hot-seat: handoff is required before the hand becomes visible
+  [PASS] three seats with two humans: hot-seat handoff passes from human to human around AI
+  [PASS] acknowledge_handoff without a pending handoff returns false
+
+== human actions through controller ==
+  [PASS] human draw, flip and discard update state, log and turn
+  [PASS] human actions are rejected when it is not their turn
+  [PASS] human cannot declare a win without a yaku and can then discard
+  [PASS] human declares a win, results are logged and recorded, then next round starts
+  [PASS] next_round is rejected before a round ends
+
+== hand arrangement ==
+  [PASS] human can move and sort hand tiles on their turn without logging
+  [PASS] hand arrangement is rejected when not on the human's active turn
+
+== AI-only simulations ==
+  [PASS] all-AI games finish for 2 to 5 players with consistent history
+  [PASS] fixed seed makes a simulated game reproducible
+
+== mixed human/AI full games ==
+  [PASS] mixed 2-5 player games with scripted human policy finish and respect privacy
+
+== AI legality and completion ==
+  [PASS] all three levels produce only legal decisions and finish 2-player and 5-player games
+  [PASS] controller simulations with each level are reproducible
+
+== distance evaluation and normal level ==
+  [PASS] distances: five tiles sharing a bottom are tenpai for isshiki and rikka
+  [PASS] distances: five distinct tops under one bottom are tenpai for rikka
+  [PASS] distances: two runs sharing a bottom give tenpai for sanren
+  [PASS] distances: a scattered hand is several tiles away for every yaku
+  [PASS] normal discards the only tile that keeps a tenpai hand
+
+== hard level extras ==
+  [PASS] hard keeps star tiles when progress is tied
+  [PASS] hard hand value rewards incidental completion from face-up field tiles
+  [PASS] hard avoids feeding an opponent's incidental 六華 while normal keeps tenpai
+  [PASS] hard takes a face-up tile that completes a yaku immediately
+  [PASS] easy sometimes leaves tenpai while normal always keeps it
+  [PASS] hard outscores easy across fixed-seed mixed matches
+
+== main menu and setup ==
+  [PASS] main scene starts on the simplified Chinese main menu
+  [PASS] setup presets produce the expected seat configurations
+  [PASS] setup rejects zero human seats and names seats by type
+
+== table UI human actions ==
+  [PASS] human draws from stock, selects/flips twice, discards, then AI acts
+  [PASS] human draws a face-up field tile by clicking it
+  [PASS] human declares a win and the settlement panel shows full details
+  [PASS] hot-seat handoff overlay hides hands and blocks actions until acknowledged
+
+== interaction polish ==
+  [PASS] setup preset buttons reflect the active preset and clear on manual edits
+  [PASS] hand tiles can be selected, flipped, moved, sorted, dragged and keyboard-controlled
+  [PASS] evaluation feedback and action button states follow the hand
+  [PASS] tile view reports tooltips, emits clicks on release and supports drag and drop
+  [PASS] action log groups each player's turn into separate blocks with a larger font
+  [PASS] dragging a hand tile hides the original slot and restores it after drag end
+
+== full UI-driven games ==
+  [PASS] a UI-driven 2-player game finishes, shows the final result and rematch/menu work
+  [PASS] a UI-driven 5-seat hot-seat round works through handoffs and settlement
+
+========================================
+TOTAL: 84 passed, 0 failed
+========================================
+WARNING: 3 RIDs of type "CanvasItem" were leaked.
+   at: _free_rids (servers/rendering/renderer_canvas_cull.cpp:2735)
+WARNING: 6 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2609)

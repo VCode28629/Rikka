@@ -1,0 +1,33 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+SMOKE PASS: menu is the first screen
+SMOKE PASS: main menu shows 开始新游戏
+SMOKE PASS: setup preset 1 human + 1 AI
+SMOKE PASS: 2-player game started with the human as start player
+SMOKE PASS: 2-player: human sees 5 starting hand tiles
+SMOKE PASS: 2-player: select / move / sort / drag-drop arranged the hand
+SMOKE PASS: 2-player: AI took its turn automatically via the UI timer
+SMOKE PASS: 2-player: game reached game over
+SMOKE PASS: 2-player: round 1 finished and round 2 was played (round=3)
+SMOKE PASS: 2-player: round 2 table was shown
+SMOKE PASS: 2-player: settlement panel was shown with details
+SMOKE PASS: 2-player: final result panel is visible
+SMOKE PASS: 2-player: final result names the champion
+SMOKE PASS: 2-player: AI timer fired without manual stepping
+SMOKE PASS: 2-player: taking a face-up field tile was exercised
+SMOKE PASS: 2-player: hand arrangement controls were exercised
+SMOKE PASS: setup preset 5 humans hot-seat
+SMOKE PASS: 5-seat hot-seat game started with seat 1 first
+SMOKE PASS: 5-seat hot-seat: handoff overlay shown at start
+SMOKE PASS: 5-seat hot-seat: hand hidden behind handoff overlay
+SMOKE PASS: 5-seat hot-seat: handoff names 玩家1
+SMOKE PASS: 5-seat hot-seat: hand visible after acknowledgement
+SMOKE PASS: 5-seat hot-seat: round 1 finished
+SMOKE PASS: 5-seat hot-seat: settlement panel visible
+SMOKE PASS: 5-seat hot-seat: settlement screenshot taken
+SMOKE PASS: 5-seat hot-seat: multiple handoffs occurred (29)
+SMOKE PASS: 5-seat hot-seat: hand stayed hidden at every handoff
+SMOKE PASS: 5-seat hot-seat: settlement includes ついでに完成 section
+SMOKE PASS: 5-seat hot-seat: advanced to round 2
+SMOKE PASS: 5-seat hot-seat: round 2 waits behind handoff overlay
+SMOKE RESULT: OK

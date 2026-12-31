@@ -1,0 +1,46 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+D3D12 12_0 - Forward+ - Using Device #0: Intel - Intel(R) UHD Graphics
+
+SMOKE PASS: menu is the first screen
+SMOKE PASS: main menu shows 开始新游戏
+SMOKE SHOT: D:/six/script/artifacts/ui_smoke/01_menu.png
+SMOKE SHOT: D:/six/script/artifacts/ui_smoke/01b_rules_overlay.png
+SMOKE SHOT: D:/six/script/artifacts/ui_smoke/02_setup_1v1.png
+SMOKE PASS: setup preset 1 human + 1 AI
+SMOKE PASS: 2-player game started with the human as start player
+SMOKE PASS: 2-player: human sees 5 starting hand tiles
+SMOKE SHOT: D:/six/script/artifacts/ui_smoke/03_table_2p_start.png
+SMOKE PASS: 2-player: select / move / sort / drag-drop arranged the hand
+SMOKE PASS: 2-player: AI took its turn automatically via the UI timer
+SMOKE SHOT: D:/six/script/artifacts/ui_smoke/04_settlement_2p.png
+SMOKE SHOT: D:/six/script/artifacts/ui_smoke/05_table_2p_round2.png
+SMOKE SHOT: D:/six/script/artifacts/ui_smoke/05b_final_result.png
+SMOKE PASS: 2-player: game reached game over
+SMOKE PASS: 2-player: round 1 finished and round 2 was played (round=3)
+SMOKE PASS: 2-player: round 2 table was shown
+SMOKE PASS: 2-player: settlement panel was shown with details
+SMOKE PASS: 2-player: final result panel is visible
+SMOKE PASS: 2-player: final result names the champion
+SMOKE PASS: 2-player: AI timer fired without manual stepping
+SMOKE PASS: 2-player: taking a face-up field tile was exercised
+SMOKE PASS: 2-player: hand arrangement controls were exercised
+SMOKE SHOT: D:/six/script/artifacts/ui_smoke/06_setup_hotseat5.png
+SMOKE PASS: setup preset 5 humans hot-seat
+SMOKE PASS: 5-seat hot-seat game started with seat 1 first
+SMOKE PASS: 5-seat hot-seat: handoff overlay shown at start
+SMOKE PASS: 5-seat hot-seat: hand hidden behind handoff overlay
+SMOKE PASS: 5-seat hot-seat: handoff names 玩家1
+SMOKE SHOT: D:/six/script/artifacts/ui_smoke/07_hotseat_handoff.png
+SMOKE PASS: 5-seat hot-seat: hand visible after acknowledgement
+SMOKE SHOT: D:/six/script/artifacts/ui_smoke/08_hotseat_table.png
+SMOKE SHOT: D:/six/script/artifacts/ui_smoke/09_hotseat_settlement.png
+SMOKE PASS: 5-seat hot-seat: round 1 finished
+SMOKE PASS: 5-seat hot-seat: settlement panel visible
+SMOKE PASS: 5-seat hot-seat: settlement screenshot taken
+SMOKE PASS: 5-seat hot-seat: multiple handoffs occurred (29)
+SMOKE PASS: 5-seat hot-seat: hand stayed hidden at every handoff
+SMOKE PASS: 5-seat hot-seat: settlement includes ついでに完成 section
+SMOKE PASS: 5-seat hot-seat: advanced to round 2
+SMOKE PASS: 5-seat hot-seat: round 2 waits behind handoff overlay
+SMOKE SHOT: D:/six/script/artifacts/ui_smoke/10_hotseat_round2_handoff.png
+SMOKE RESULT: OK

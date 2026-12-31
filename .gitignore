@@ -1,0 +1,23 @@
+# Godot 4+ specific ignores
+.godot/
+/android/
+
+# Godot-specific ignores
+.import/
+export.cfg
+export_credentials.cfg
+
+# Imported translations (automatically generated from CSV files)
+*.translation
+
+# Mono-specific ignores
+.mono/
+data_*/
+mono_crash.*.json
+
+# Local tooling state
+.pi/
+
+# 说明（Godot 官方版本控制建议）：
+# - .godot/ 为本地导入缓存，忽略；资源旁的 *.import 与 *.uid 文件需要提交。
+# - export_presets.cfg 为导出预设，建议提交；含敏感凭据的 export_credentials.cfg 忽略。
